@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Local data & secrets (NEVER commit personal task data or credentials)
+.cache/
+*.db
+*.sqlite
+*.sqlite3
+.env
+.env.*
+# Google ADC / service-account keys
+application_default_credentials.json
+*service-account*.json
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

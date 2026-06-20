@@ -1,0 +1,28 @@
+# Vertex AI / Gemini
+vertex:
+  project: main-project-497019   # from ADC quota_project_id; override as needed
+  location: us-central1
+  model: gemini-2.5-pro          # decomposition / grooming / tuning reasoning
+  fast_model: gemini-2.5-flash   # lighter passes (what-now ranking)
+
+# Runtime
+runtime:
+  cache_ttl_hours: 24
+  db_path: .cache/goalkeeper.db   # SQLite fallback path (used when MONGODB_URI unset)
+
+# Deterministic urgency coefficients (Taskwarrior-style polynomial).
+# `goalkeeper tune` may rewrite these from observed completion behavior.
+urgency:
+  due: 12.0          # weight of due-date proximity term (0..1 ramp over the horizon)
+  due_horizon_days: 14   # days before due over which the proximity term ramps to 1.0
+  overdue: 6.0       # flat boost once a task is past due
+  priority_high: 6.0
+  priority_medium: 3.9
+  priority_low: 1.8
+  age: 2.0           # weight of age term (0..1 ramp over age_horizon_days)
+  age_horizon_days: 30
+  active: 4.0        # started-but-not-done boost
+  blocking: 5.0      # task that blocks others (per the depends graph)
+  blocked: -5.0      # task waiting on unfinished deps is deprioritized
+  tag_next: 8.0      # boost for the special +next tag
+  goal_priority: 3.0 # fraction of the parent goal's priority inherited (H/M/L scaled)
